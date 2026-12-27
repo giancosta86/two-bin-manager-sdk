@@ -1,9 +1,9 @@
 package info.gianlucacosta.twobinmanager.sdk.importers
 
-import java.io.File
-
 import info.gianlucacosta.twobinmanager.sdk.io.OutputWriter
 import info.gianlucacosta.twobinpack.io.repositories.{ProblemRepository, SolutionRepository}
+
+import java.nio.file.Path
 
 /**
   * Generic file-import process - in particular, it can be used to import
@@ -21,7 +21,7 @@ trait Importer {
     * @return true if the importer can import the file - which will cause importFile() to be
     *         invoked by the framework
     */
-  def canImport(file: File): Boolean
+  def canImport(file: Path): Boolean
 
   /**
     * Actually imports a file
@@ -32,7 +32,7 @@ trait Importer {
     * @param solutionRepository A solution repository
     */
   def importFile(
-                  file: File,
+                  file: Path,
                   outputWriter: OutputWriter,
                   problemRepository: ProblemRepository,
                   solutionRepository: SolutionRepository

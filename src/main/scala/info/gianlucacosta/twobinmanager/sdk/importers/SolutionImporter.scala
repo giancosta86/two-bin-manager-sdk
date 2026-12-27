@@ -1,10 +1,10 @@
 package info.gianlucacosta.twobinmanager.sdk.importers
 
-import java.io.File
-
 import info.gianlucacosta.twobinmanager.sdk.io.OutputWriter
 import info.gianlucacosta.twobinpack.core.Solution
 import info.gianlucacosta.twobinpack.io.repositories.{ProblemRepository, SolutionRepository}
+
+import java.nio.file.Path
 
 /**
   * Generic importer simplifying the import of one or more solutions
@@ -21,14 +21,14 @@ abstract class SolutionImporter extends Importer {
     * @return
     */
   protected def readSolutions(
-                               file: File,
+                               file: Path,
                                outputWriter: OutputWriter,
                                problemRepository: ProblemRepository
                              ): Set[Solution]
 
 
   override def importFile(
-                           file: File,
+                           file: Path,
                            outputWriter: OutputWriter,
                            problemRepository: ProblemRepository,
                            solutionRepository: SolutionRepository
